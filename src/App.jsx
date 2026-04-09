@@ -26,22 +26,29 @@ function App() {
 
   return (
     <div
-      className="w-full h-screen flex flex-wrap justify-center items-center bg-cover bg-no-repeat"
+      className="w-full min-h-screen flex flex-wrap justify-center items-center bg-cover bg-no-repeat relative font-sans"
       style={{
         backgroundImage: `url('https://images.pexels.com/photos/32570603/pexels-photo-32570603.jpeg')`,
       }}
     >
-      <div className="w-full">
-        <div className="w-full max-w-md mx-auto border border-gray-60 rounded-lg p-5 backdrop-blur-sm bg-white/30">
+      
+      <div className="w-full relative z-10 px-4">
+        {/* Premium Glassmorphic Card */}
+        <div className="w-full max-w-md mx-auto border border-white/20 rounded-3xl p-6 md:p-8 backdrop-blur-xl bg-white/10 shadow-2xl shadow-indigo-500/20">
+          
+          <h1 className="text-3xl font-extrabold text-center text-white mb-8 tracking-tight">
+            Currency Convertor <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Converter</span>
+          </h1>
 
           <form
             onSubmit={(e) => {
               e.preventDefault();
               convert()
             }}
+            className="flex flex-col gap-4"
           >
-            {/* first input box*/}
-            <div className="w-full mb-1">
+            {/* first input box */}
+            <div className="w-full">
               <InputBox
                 label="From"
                 amount={amount}
@@ -53,18 +60,20 @@ function App() {
             </div>
 
             {/* swap button */}
-            <div className="relative w-full h-0.5">
+            <div className="relative w-full h-1 flex justify-center items-center z-20">
               <button
                 type="button"
-                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-white rounded-md bg-blue-600 text-white px-2 py-0.5"
+                className="absolute border-[6px] border-[#313745] rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white p-2.5 hover:rotate-180 hover:scale-110 active:scale-95 transition-all duration-300 shadow-xl"
                 onClick={swap}
               >
-                swap
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
+                </svg>
               </button>
             </div>
 
             {/* second input box */}
-            <div className="w-full mt-1 mb-4">
+            <div className="w-full">
               <InputBox
                 label="To"
                 amount={convertedAmount}
@@ -76,7 +85,7 @@ function App() {
             </div>
 
             {/* convert currency button */}
-            <button type="submit" className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg">
+            <button type="submit" className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-indigo-600 hover:to-blue-600 text-white font-bold text-lg px-4 py-4 rounded-2xl mt-4 active:scale-95 transition-all duration-200 shadow-lg shadow-blue-500/40 tracking-wide uppercase border border-indigo-500/50">
               Convert {from.toUpperCase()} to {to.toUpperCase()}
             </button>
           </form>
